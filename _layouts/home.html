@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{%- assign store = site.data.store -%}
+<section class="hero">
+  <h1>{{ store.name | default: site.title | escape }}</h1>
+  {%- if store.description %}
+  <p class="lead">{{ store.description | escape }}</p>
+  {%- endif %}
+  {%- include add-store.html -%}
+</section>
+
+{{ content }}
+
+{%- if store.apps and store.apps.size > 0 %}
+<section class="catalog" aria-labelledby="apps-heading">
+  <div class="catalog-bar">
+    <h2 id="apps-heading">Apps <span class="count" data-count>{{ store.apps.size }}</span></h2>
+    <label class="search">
+      <span class="visually-hidden">Search apps</span>
+      <input type="search" placeholder="Search apps" data-search autocomplete="off">
+    </label>
+  </div>
+  {%- if store.categories.size > 1 %}
+  <div class="chips" role="group" aria-label="Category">
+    <button type="button" class="chip" aria-pressed="true" data-category="">All</button>
+    {%- for category in store.categories %}
+    <button type="button" class="chip" aria-pressed="false" data-category="{{ category | escape }}">{{ category | escape }}</button>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <ul class="cards" data-cards>
+    {%- for app in store.apps %}
+    {%- include app-card.html app=app %}
+    {%- endfor %}
+  </ul>
+  <p class="empty" data-empty hidden>No apps match.</p>
+</section>
+{%- else %}
+<p class="empty">This store has no apps yet.</p>
+{%- endif %}

@@ -1,0 +1,12 @@
+{%- assign requirements = include.requirements -%}
+<section>
+  <h2>Needs</h2>
+  {%- if requirements.secrets.size == 0 and requirements.oauth.size == 0 %}
+  <p class="muted">No keys or sign-ins with the default settings.</p>
+  {%- else %}
+  <ul class="plain">
+    {%- for secret in requirements.secrets %}<li>Key: {{ secret | escape }}</li>{% endfor %}
+    {%- for oauth in requirements.oauth %}<li>Sign-in: {{ oauth | escape }}</li>{% endfor %}
+  </ul>
+  {%- endif %}
+</section>

@@ -1,0 +1,37 @@
+# Defaults from the rustic-app-store theme. The site's own _config.yml is
+# read after this file, so anything set there wins.
+
+collections:
+  apps:
+    output: true
+    permalink: /apps/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: apps
+    values:
+      layout: app
+      # Pages are generated from packages; their text must never run as Liquid.
+      render_with_liquid: false
+
+sass:
+  style: compressed
+  # The theme uses @import so a site's _sass/store-variables.scss can set its
+  # variables.
+  silence_deprecations: [import]
+
+# Files in a store's repository that aren't part of the site.
+exclude:
+  - store.yaml
+  - trusted-publishers.yaml
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor
+  - node_modules
+
+# Kept between exports so `forge store export` can remove what it wrote before.
+keep_files:
+  - .rustic-store-generated

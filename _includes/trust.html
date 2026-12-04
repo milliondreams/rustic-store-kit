@@ -1,0 +1,11 @@
+{%- assign trust = include.trust -%}
+{%- case trust.status -%}
+{%- when "verified" -%}
+<p class="trust verified" title="Checked when this page was built">Verified: {{ trust.publisher | escape }}{% if trust.signer %} <span class="muted">({{ trust.signer | escape }})</span>{% endif %}</p>
+{%- when "unverified" -%}
+<p class="trust unverified" title="Checked when this page was built">Signed by {{ trust.signer | default: "an unknown signer" | escape }}; the publisher isn't verified</p>
+{%- when "invalid" -%}
+<p class="trust invalid">The signature is invalid{% if trust.problem %}: {{ trust.problem | escape }}{% endif %}</p>
+{%- else -%}
+<p class="trust unsigned">Unsigned</p>
+{%- endcase -%}

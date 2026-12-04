@@ -1,0 +1,31 @@
+{%- assign agents = include.agents -%}
+{%- if agents.size > 0 %}
+<section class="access">
+  <h2>What it can reach</h2>
+  <ul class="plain">
+    {%- for agent in agents %}
+    <li>
+      <code>{{ agent.class_name | escape }}</code>
+      <span class="muted">
+        {%- case agent.source -%}
+        {%- when "host" -%} from your Forge's registry
+        {%- when "shared" -%} same as your Forge's
+        {%- else -%} from the app
+        {%- endcase -%}
+        {%- if agent.runtime %}, {{ agent.runtime | escape }}{% endif -%}
+        {%- if agent.package %} <code>{{ agent.package | escape }}</code>{% endif -%}
+        {%- if agent.image %} <code>{{ agent.image | escape }}</code>{% endif -%}
+        {%- if agent.executable %} <code>{{ agent.executable | escape }}</code>{% endif -%}
+      </span>
+      {%- if agent.network.size > 0 %}
+      <br>Network: {% for host in agent.network %}<code>{{ host | escape }}</code>{% unless forloop.last %}, {% endunless %}{% endfor %}
+      {%- endif %}
+      {%- if agent.filesystem.size > 0 %}
+      <br>Files: {% for fs in agent.filesystem %}<code>{{ fs.path | escape }}</code>{% if fs.mode %} ({{ fs.mode | escape }}){% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="hint">Agents from your Forge's registry are described by your Forge when you install.</p>
+</section>
+{%- endif %}

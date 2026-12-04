@@ -1,0 +1,17 @@
+{%- comment -%}
+  How to add this store to Rustic Studio. The catalog's absolute URL needs
+  site.url; without it the address is shown relative to the page.
+{%- endcomment -%}
+{%- if site.url and site.url != "" -%}
+  {%- assign store_address = '/' | absolute_url -%}
+{%- else -%}
+  {%- assign store_address = '/' | relative_url -%}
+{%- endif -%}
+<div class="add-store">
+  <p><strong>Add this store to Rustic Studio:</strong> open <em>Admin Console → App stores</em>, choose <em>Add store</em> and paste</p>
+  <p class="copy-row">
+    <code data-copy-text>{{ store_address | escape }}</code>
+    <button type="button" class="button secondary" data-copy hidden>Copy</button>
+  </p>
+  <p class="hint">Its apps then appear in Studio's App Store, where you can review and install them.</p>
+</div>

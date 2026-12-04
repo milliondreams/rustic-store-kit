@@ -1,0 +1,49 @@
+# Builds a test store with the action and checks that text from packages is
+# shown, never run.
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Forge for the fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/install-forge.sh
+
+      - name: Make the test store
+        run: test/make-fixtures.sh "$RUNNER_TEMP/store-test"
+
+      - name: Build it with the action
+        uses: ./
+        with:
+          site: ${{ runner.temp }}/store-test/site
+          destination: ${{ runner.temp }}/store-test/_site
+          site-url: https://example.github.io/test-store
+
+      - name: Check the site
+        run: python3 test/check-site.py "$RUNNER_TEMP/store-test/_site"
+
+  scripts:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the shell scripts
+        run: shellcheck scripts/*.sh test/*.sh

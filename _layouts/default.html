@@ -1,0 +1,50 @@
+<!doctype html>
+{%- assign store = site.data.store -%}
+{%- assign store_name = store.name | default: site.title | default: "App store" -%}
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{% if page.title and page.layout != "home" %}{{ page.title | escape }} · {% endif %}{{ store_name | escape }}</title>
+  {%- assign description = page.listing.short_description | default: page.listing.tagline | default: store.description -%}
+  {%- if description %}
+  <meta name="description" content="{{ description | escape }}">
+  {%- endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/store.css' | relative_url }}">
+  <link rel="alternate" type="application/json" href="{{ '/rustic-store.json' | relative_url }}" title="Rustic app store catalog">
+  {%- if store.icon %}
+  <link rel="icon" href="{{ store.icon | relative_url }}">
+  {%- endif %}
+  {%- include head-custom.html -%}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        {%- if store.icon %}<img src="{{ store.icon | relative_url }}" alt="" width="28" height="28">{% endif -%}
+        <span>{{ store_name | escape }}</span>
+      </a>
+      <nav aria-label="Site">
+        {%- for item in site.store_nav %}
+        <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+        {%- endfor %}
+        <a href="{{ '/rustic-store.json' | relative_url }}">Catalog</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      {%- if store.generated_at %}
+      <p>Updated {{ store.generated_at | date: "%-d %B %Y" }}.{% if store.homepage %} <a href="{{ store.homepage | escape }}" rel="noopener">{{ store_name | escape }} home</a>.{% endif %}</p>
+      {%- endif %}
+      <p>Apps here run in <a href="https://github.com/rustic-ai" rel="noopener">Rustic AI</a>. Rustic Studio checks each package's signature again when you install it.</p>
+    </div>
+  </footer>
+  <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
+</body>
+</html>

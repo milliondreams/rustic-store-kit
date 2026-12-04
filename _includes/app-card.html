@@ -1,0 +1,20 @@
+{%- assign app = include.app -%}
+{%- capture search_text -%}{{ app.name }} {{ app.tagline }} {{ app.short_description }} {{ app.category }} {{ app.publisher }} {{ app.tags | join: " " }}{%- endcapture -%}
+<li class="card" data-app data-category="{{ app.category | escape }}" data-text="{{ search_text | downcase | escape }}">
+  <a href="{{ app.page | relative_url }}">
+    {%- if app.icon %}
+    <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="56" height="56" loading="lazy">
+    {%- else %}
+    <span class="app-icon placeholder" aria-hidden="true">{{ app.name | slice: 0 | upcase | escape }}</span>
+    {%- endif %}
+    <span class="card-body">
+      <span class="card-title">{{ app.name | escape }}</span>
+      {%- if app.tagline %}<span class="card-tagline">{{ app.tagline | escape }}</span>{% endif %}
+      <span class="card-meta">
+        {%- if app.publisher %}{{ app.publisher | escape }} · {% endif -%}
+        v{{ app.newest | escape }}
+        {%- if app.trust == "verified" %} · <span class="badge verified">Verified</span>{% endif -%}
+      </span>
+    </span>
+  </a>
+</li>

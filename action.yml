@@ -1,0 +1,77 @@
+name: Build a Rustic app store site
+description: >-
+  Runs `forge store export` on a store's store.yaml and builds the site with
+  the rustic-app-store Jekyll theme, ready for actions/upload-pages-artifact.
+author: Rustic AI
+
+inputs:
+  site:
+    description: The store's folder, which holds store.yaml.
+    default: .
+  destination:
+    description: Where to write the built site.
+    default: _site
+  site-url:
+    description: >-
+      The URL the site is served at, such as the base_url output of
+      actions/configure-pages. Pages show it as the address to add in
+      Rustic Studio, and links use its path.
+    default: ''
+  trust:
+    description: >-
+      Trusted publishers file, so pages can say who verified a publisher.
+      Default: trusted-publishers.yaml in the site folder, if there is one.
+    default: ''
+  require:
+    description: Fail unless every package is at least none, signed or verified.
+    default: none
+  domain-check:
+    description: Also check publishers' /.well-known/rustic-publisher.json (true or false).
+    default: 'false'
+  forge-version:
+    description: The Forge release to use, such as 0.10.0. Default the latest release.
+    default: ''
+  ruby-version:
+    description: Ruby for Jekyll.
+    default: '3.4'
+
+outputs:
+  forge-version:
+    description: The Forge release used.
+    value: ${{ steps.forge.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install Forge
+      id: forge
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        FORGE_VERSION: ${{ inputs.forge-version }}
+      run: '"$GITHUB_ACTION_PATH/scripts/install-forge.sh" "$FORGE_VERSION"'
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38 # v1.347.0
+      with:
+        ruby-version: ${{ inputs.ruby-version }}
+        bundler-cache: true
+        working-directory: ${{ github.action_path }}
+
+    - name: Export the packages and build the site
+      shell: bash
+      env:
+        SITE: ${{ inputs.site }}
+        DESTINATION: ${{ inputs.destination }}
+        SITE_URL: ${{ inputs.site-url }}
+        STORE_TRUST: ${{ inputs.trust }}
+        STORE_REQUIRE: ${{ inputs.require }}
+        STORE_DOMAIN_CHECK: ${{ inputs.domain-check }}
+        # Reading GitHub releases with the job's token raises the rate limit.
+        GITHUB_TOKEN: ${{ github.token }}
+        JEKYLL_ENV: production
+      run: '"$GITHUB_ACTION_PATH/scripts/build-site.sh" "$SITE" "$DESTINATION"'
+
+branding:
+  icon: package
+  color: purple

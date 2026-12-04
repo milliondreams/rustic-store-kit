@@ -1,0 +1,26 @@
+# Your app store. `forge store export` reads this file and the packages it
+# lists, and writes the catalog (rustic-store.json) and the site's pages.
+schema: 1
+name: My apps
+description: Apps for Rustic Studio.
+# homepage: https://example.com
+# A square image in this repository, shown in the header and in Studio.
+# icon: assets/store-icon.png
+# Where the site is published. The workflow sets this for GitHub Pages.
+# url: https://<owner>.github.io/<repo>/
+
+# Where packages come from. Each entry has exactly one of:
+#   path: packages/*.rustic          files in this repository (a glob)
+#   github_releases: owner/repo      every .rustic asset of every release
+#   url: https://.../app.rustic      one package
+packages:
+  - path: packages/*.rustic
+
+# Versions that shouldn't be installed any more, and why. They stay listed
+# so people who have them see the warning.
+# yanked:
+#   com.example.app@1.0.0: Loses messages on restart; update to 1.0.1.
+
+# Copy packages into the site (true, the default), or link to where each
+# came from (false; needs url or github_releases sources).
+# host_packages: true

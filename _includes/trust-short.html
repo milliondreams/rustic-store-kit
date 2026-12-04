@@ -1,0 +1,7 @@
+{%- assign trust = include.trust -%}
+{%- case trust.status -%}
+{%- when "verified" -%}<span class="badge verified">Verified: {{ trust.publisher | escape }}</span>
+{%- when "unverified" -%}<span class="badge unverified">Signed, not verified</span>
+{%- when "invalid" -%}<span class="badge invalid">Invalid signature</span>
+{%- else -%}<span class="badge unsigned">Unsigned</span>
+{%- endcase -%}
