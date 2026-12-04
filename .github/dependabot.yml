@@ -1,0 +1,22 @@
+# Keeps the commit SHAs the workflows, the action and the starter pin their
+# actions to up to date, and the theme's gems. The repository requires
+# actions to be pinned to a full SHA, so updates come as pull requests to
+# review like any other change.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /starter
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      gems:
+        patterns: ['*']
