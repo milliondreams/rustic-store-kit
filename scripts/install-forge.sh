@@ -11,7 +11,7 @@
 set -euo pipefail
 
 # The first Forge release with `forge store export`.
-MIN_FORGE_VERSION="${MIN_FORGE_VERSION:-0.10.0}"
+MIN_FORGE_VERSION="${MIN_FORGE_VERSION:-0.9.1}"
 
 version="${1:-}"
 if [ -n "$version" ]; then
