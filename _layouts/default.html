@@ -42,7 +42,7 @@
       {%- if store.generated_at %}
       <p>Updated {{ store.generated_at | date: "%-d %B %Y" }}.{% if store.homepage %} <a href="{{ store.homepage | escape }}" rel="noopener">{{ store_name | escape }} home</a>.{% endif %}</p>
       {%- endif %}
-      <p>Apps here run in <a href="https://github.com/rustic-ai" rel="noopener">Rustic Studio</a>. It checks each package's signature again when you install it.</p>
+      <p>Apps here run in <a href="https://rustic-ai.github.io/rustic-studio" rel="noopener">Rustic Studio</a>. It checks each package's signature again when you install it.</p>
     </div>
   </footer>
   <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
