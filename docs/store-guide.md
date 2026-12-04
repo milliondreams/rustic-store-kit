@@ -99,10 +99,9 @@ You need a GitHub repository with Pages available, and at least one
    cp -R rustic-store-kit/starter/. my-store/
    ```
 
-3. Pin the action in `.github/workflows/store.yml` to a commit of
-   `rustic-ai/rustic-store-kit` (see [Pin the action](#pin-the-action)).
-   The starter has `rustic-ai/rustic-store-kit@v1`, but the kit has no
-   `v1` tag yet, so that line must be changed before the workflow can run.
+3. `.github/workflows/store.yml` pins the action to a commit of
+   `rustic-ai/rustic-store-kit`. Keep that commit, or move it to a newer
+   one (see [Pin the action](#pin-the-action)).
 4. Edit `store.yaml`: set `name` and `description`, and list where your
    packages come from (see [store.yaml](#storeyaml)).
 5. Add packages: copy `.rustic` files into `packages/`, or replace the
@@ -684,8 +683,9 @@ permissions as the starter has them.
 
 ## Troubleshooting
 
-**The workflow fails at `uses: rustic-ai/rustic-store-kit@v1`.**
-The kit has no `v1` tag. Pin it to a commit SHA, as
+**The workflow fails at `uses: rustic-ai/rustic-store-kit@...`.**
+The kit has no tags, so `@v1` or any other tag fails, and so does a commit
+that was never pushed. Pin a full commit SHA from the kit's `main`, as
 [Pin the action](#pin-the-action) shows.
 
 **"The action ... is not allowed".**

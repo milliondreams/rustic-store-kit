@@ -16,15 +16,16 @@ That is how Rustic AI's store (`.github/workflows/store.yml` in
 rustic-ai/rustic-apps) uses it today. A store gets a new theme, action or
 script only when its owner moves that pin.
 
-Two things in the repository point to tags that don't exist yet:
+The starter (`starter/.github/workflows/store.yml`) pins the same way, so
+a store made from it builds as copied. Its pin names a commit before the
+one that changes it, since a commit can't name itself: after a change to
+the action, theme or scripts lands on `main`, move the starter's pin to it
+in a follow-up commit.
 
-- `starter/.github/workflows/store.yml` uses `rustic-ai/rustic-store-kit@v1`.
-  Until a `v1` tag exists, a store made from the starter must replace it
-  with a commit SHA, as the guide says.
-- `SECURITY.md` says version tags (`v*`) are protected: only
-  administrators can create them, and nobody can move or delete one. A
-  floating major tag such as `v1`, moved to each new release, is therefore
-  not possible. Each tag names one commit for good.
+`SECURITY.md` says version tags (`v*`) are protected: only administrators
+can create them, and nobody can move or delete one. A floating major tag
+such as `v1`, moved to each new release, is therefore not possible. Each
+tag names one commit for good.
 
 ## What a store depends on
 
@@ -75,9 +76,8 @@ anything store owners must do. Tags and releases can't be moved or
 replaced afterwards (protected tags, immutable releases), so a mistake is
 fixed with a new version.
 
-If a `v1` tag is created for the starter's `uses: ...@v1` line, it will
-stay on that one commit. Prefer changing the starter to a commit SHA pin
-with the version in a comment.
+Move the starter's pin to the released commit, with the version in the
+comment, so new stores start from it.
 
 ### 4. Tell stores
 

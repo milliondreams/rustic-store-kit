@@ -30,8 +30,8 @@ store's pages only describe what the export saw.
 
 1. Copy the files in [`starter/`](starter/) into a new repository,
    including `.github/workflows/store.yml`.
-2. In `store.yml`, pin `rustic-ai/rustic-store-kit` to a full commit SHA.
-   (The starter says `@v1`, but the kit has no tags yet.)
+2. `store.yml` pins `rustic-ai/rustic-store-kit` to a commit. Keep it, or
+   move it to a newer commit of the kit.
 3. Edit `store.yaml`: the store's name, and where the packages come from.
 4. In the repository's settings, under Pages, set the source to
    **GitHub Actions**. If the repository limits which actions may run,

@@ -33,9 +33,9 @@ jobs:
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      # Pin this to a commit of rustic-ai/rustic-store-kit, as the other
-      # actions are.
-      - uses: rustic-ai/rustic-store-kit@v1
+      # A commit of rustic-ai/rustic-store-kit, as the other actions are
+      # pinned. Move it to a newer commit to get a newer kit.
+      - uses: rustic-ai/rustic-store-kit@82ad4d4866a14bf94a35c5d12926db14bb17395d # main, 2026-12-04, Forge 0.9.1+
         with:
           site-url: ${{ steps.pages.outputs.base_url }}
 
