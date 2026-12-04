@@ -1,4 +1,4 @@
-# Defaults from the rustic-app-store theme. The site's own _config.yml is
+# Defaults from the rustic-store-kit theme. The site's own _config.yml is
 # read after this file, so anything set there wins.
 
 collections:

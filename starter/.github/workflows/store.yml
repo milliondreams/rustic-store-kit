@@ -4,7 +4,7 @@
 #
 # Settings this needs: Pages, Source "GitHub Actions"; and if the repository
 # limits which actions may run, allow ruby/setup-ruby and
-# rustic-ai/rustic-app-store.
+# rustic-ai/rustic-store-kit.
 name: store
 
 on:
@@ -33,9 +33,9 @@ jobs:
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      # Pin this to a commit of rustic-ai/rustic-app-store, as the other
+      # Pin this to a commit of rustic-ai/rustic-store-kit, as the other
       # actions are.
-      - uses: rustic-ai/rustic-app-store@v1
+      - uses: rustic-ai/rustic-store-kit@v1
         with:
           site-url: ${{ steps.pages.outputs.base_url }}
 

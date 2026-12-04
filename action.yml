@@ -1,7 +1,7 @@
 name: Build a Rustic app store site
 description: >-
   Runs `forge store export` on a store's store.yaml and builds the site with
-  the rustic-app-store Jekyll theme, ready for actions/upload-pages-artifact.
+  the rustic-store-kit Jekyll theme, ready for actions/upload-pages-artifact.
 author: Rustic AI
 
 inputs:

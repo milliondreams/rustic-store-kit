@@ -1,4 +1,4 @@
-# rustic-app-store
+# rustic-store-kit
 
 Build an app store for [Rustic Studio](https://github.com/rustic-ai) from a
 list of `.rustic` packages, and publish it with GitHub Pages.
@@ -29,6 +29,13 @@ describe what the export saw.
 4. Push. The `store` workflow builds and publishes the site, and runs again
    every six hours to pick up new releases.
 
+A store can also live in a folder of the repository whose releases it lists:
+pass the folder as the action's `site` input, and run the workflow after the
+release workflow with `workflow_run` so each release shows up at once.
+Rustic AI's store, `store/` in
+[rustic-ai/rustic-apps](https://github.com/rustic-ai/rustic-apps), works
+this way.
+
 The site's address, such as `https://<owner>.github.io/<repo>/`, is the
 address to add in Rustic Studio.
 
@@ -39,9 +46,9 @@ organization) limits which actions may run, allow:
 
 - the GitHub actions it uses (`actions/*`);
 - `ruby/setup-ruby`, which the build action uses;
-- `rustic-ai/rustic-app-store`.
+- `rustic-ai/rustic-store-kit`.
 
-Pin `rustic-ai/rustic-app-store` to a commit in `store.yml`, as the other
+Pin `rustic-ai/rustic-store-kit` to a commit in `store.yml`, as the other
 actions are, and update it when you want a newer theme.
 
 ## store.yaml
@@ -52,7 +59,7 @@ name: Rustic AI apps
 description: Apps made by Rustic AI.
 homepage: https://rustic.ai
 icon: assets/store-icon.png      # a file in this repository
-url: https://rustic-ai.github.io/rustic-apps-store/
+url: https://rustic-ai.github.io/rustic-apps/
 
 packages:
   - github_releases: rustic-ai/rustic-apps   # every .rustic asset of every release
@@ -108,7 +115,7 @@ only `description_html` and `release_notes_html` without it.
 ## The action
 
 ```yaml
-- uses: rustic-ai/rustic-app-store@<commit>
+- uses: rustic-ai/rustic-store-kit@<commit>
   with:
     site: .                         # the folder with store.yaml
     destination: _site
