@@ -128,7 +128,7 @@ only `description_html` and `release_notes_html` without it.
 
 It installs the Forge release (checked against the release's checksums and
 its build attestation), Ruby and the theme's gems, then runs
-[`scripts/build-site.sh`](scripts/build-site.sh). It needs Forge 0.10.0 or
+[`scripts/build-site.sh`](scripts/build-site.sh). It needs Forge 0.9.1 or
 later, the first release with `forge store export`.
 
 ## Work on the theme

@@ -29,7 +29,7 @@ inputs:
     description: Also check publishers' /.well-known/rustic-publisher.json (true or false).
     default: 'false'
   forge-version:
-    description: The Forge release to use, such as 0.10.0. Default the latest release.
+    description: The Forge release to use, such as 0.9.1. Default the latest release.
     default: ''
   ruby-version:
     description: Ruby for Jekyll.
